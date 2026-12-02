@@ -802,5 +802,24 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
   applyCity(); setFormat("60×120");
 })();
 </script>
+<style>
+.mstr-back{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;padding:22px 16px 26px;background:#0a4a3f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+.mstr-back__txt{color:#cfe6de;font-size:15px;line-height:1.4}
+.mstr-back__btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#f5b82e;color:#12302b!important;font-weight:700;font-size:16px;text-decoration:none!important;box-shadow:0 5px 0 -1px #bf8514;transition:transform .25s ease}
+.mstr-back__btn:hover{transform:translateX(-3px)}
+.mstr-back__btn:focus-visible{outline:3px solid #f5b82e;outline-offset:4px}
+@media (max-width:700px){.mstr-back{padding-bottom:96px}}
+</style>
+<div class="mstr-back">
+  <span class="mstr-back__txt">Этот сайт сделан студией «Мастер»</span>
+  <a class="mstr-back__btn" href="https://irinkalitvinova-dot.github.io/irinamaster/#str8">← Все работы</a>
+</div>
+<style>body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}</style>
+<script>
+/* защита от копирования: правая кнопка, выделение, перетаскивание картинок, Ctrl+C/X/S/U/A */
+(function(){var no=function(e){e.preventDefault()};
+['contextmenu','dragstart','copy','cut','selectstart'].forEach(function(t){document.addEventListener(t,function(e){if(!(e.target.closest&&e.target.closest('input,textarea')))no(e)})});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&'cxsua'.indexOf(e.key.toLowerCase())>-1)e.preventDefault()});})();
+</script>
 </body>
 </html>
