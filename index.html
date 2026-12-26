@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav a:hover{color:var(--ink)}
 .head__city{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:15px;font-weight:600;padding:6px 0}
 .head__city svg{width:16px;height:16px;color:var(--accent)}
-@media (max-width:1280px){.nav{display:none}.head__city{margin-left:auto}}
+@media (max-width:1280px){.nav{display:none}.nav+.btn{margin-left:auto}}
 @media (max-width:560px){.head .btn{display:none}.logo svg{height:30px}}
 
 /* плашка демо */
@@ -179,9 +179,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ship h2{font-size:clamp(34px,4.4vw,64px);max-width:14ch}
 .ship .lead{color:var(--dark-soft);margin-top:20px}
 .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;max-width:900px;padding:0;list-style:none}
-.cities button{min-height:38px;padding:0 14px;border-radius:100px;border:0;background:rgb(238 246 248 / .08);box-shadow:inset 0 0 0 1px var(--line-dark);color:var(--dark-ink);font-size:14px;cursor:pointer;transition:background-color .15s ease-out}
-.cities button[aria-pressed=true]{background:var(--accent);box-shadow:none;color:var(--accent-ink)}
-@media (hover:hover) and (pointer:fine){.cities button:hover{background:rgb(238 246 248 / .18)}}
+.cities span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:100px;border:0;background:rgb(238 246 248 / .08);box-shadow:inset 0 0 0 1px var(--line-dark);color:var(--dark-ink);font-size:14px;}
 
 /* финал */
 .final{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,90px);align-items:end}
@@ -306,10 +304,6 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     <nav class="nav" aria-label="Разделы">
       <a href="#formaty">Форматы</a><a href="#ulica">Для улицы</a><a href="#top-mesyaca">Топ месяца</a><a href="#akcii">Акции</a><a href="#katalog">Каталог</a><a href="#po-foto">Подбор по фото</a><a href="#dostavka">Доставка</a><a href="#kontakty">Контакты</a>
     </nav>
-    <button class="head__city" type="button" data-city-open aria-label="Выбрать город">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <span data-city="nom">Москва</span>
-    </button>
     <button class="btn btn--sm" type="button" data-form="price">Получить цены</button>
   </div>
 </header>
@@ -319,9 +313,8 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     <img class="hero__img" src="assets/terrasa.webp" srcset="assets/terrasa-1200.webp 1200w, assets/terrasa.webp 1920w" sizes="100vw" alt="Терраса у бассейна, пол из песочного керамогранита 120×60" fetchpriority="high">
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="wrap hero__copy">
-      <h1><span class="disc">Discount</span>Керамогранит <button class="city-word" type="button" data-city-open>в&nbsp;<span data-city="prep">Москве</span></button></h1>
-      <p class="lead">Цены склада на 60×120, 60×60 и 20×60 – для дома, террасы и бассейна. Подберём по фото и привезём в&nbsp;<span data-city="acc">Москву</span>.</p>
-      <p class="hero__auto" data-city-auto>Город определили автоматически – <button class="link" type="button" data-city-open>выбрать другой</button></p>
+      <h1><span class="disc">Discount</span>Керамогранит</h1>
+      <p class="lead">Цены склада на 60×120, 60×60 и 20×60 – для дома, террасы и бассейна. Подберём по фото и привезём в&nbsp;ваш город.</p>
       <div class="hero__cta">
         <button class="btn" type="button" data-form="price">Получить цены</button>
         <button class="link" type="button" data-form="catalog">Скачать каталог</button>
@@ -533,7 +526,7 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     <div class="ship__shade" aria-hidden="true"></div>
     <div class="wrap rv">
       <span class="kicker" style="color:var(--sun)">Доставка по России</span>
-      <h2 style="margin-top:18px">Привезём в&nbsp;<span data-city="acc">Москву</span><br>и ещё в 23 города</h2>
+      <h2 style="margin-top:18px">Привезём<br>в&nbsp;ваш город</h2>
       <p class="lead">Транспортной компанией до двери или до терминала. Срок и стоимость доставки скажем вместе с ценой плитки.</p>
       <ul class="cities" id="cities" aria-label="Города доставки"></ul>
     </div>
@@ -543,14 +536,13 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     <div class="wrap final">
       <div class="rv">
         <h2>Узнайте цену своего заказа</h2>
-        <p class="lead">Напишите формат и метраж – пришлём цену с доставкой в&nbsp;<span data-city="acc">Москву</span>.</p>
+        <p class="lead">Напишите формат и метраж – пришлём цену с доставкой в&nbsp;ваш город.</p>
         <button class="btn" type="button" data-form="price">Получить цены</button>
       </div>
       <div class="contacts rv">
-        <a class="phone" href="tel:+79000000000">+7 900 000-00-00</a>
+        <a class="phone" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener">+7 900 000-00-00</a>
         <div class="msgs">
-          <a class="msg" href="https://wa.me/79000000000" target="_blank" rel="noopener"><i style="background:#25a35a"></i>WhatsApp</a>
-          <a class="msg" href="https://t.me/" target="_blank" rel="noopener"><i style="background:#2a9bd8"></i>Telegram</a>
+          <a class="msg" href="https://t.me/irina_master_sites_bot" target="_blank" rel="noopener"><i style="background:#2a9bd8"></i>Telegram</a>
           
           <button class="msg" type="button" data-form="callback" style="border:0;cursor:pointer"><i style="background:var(--accent)"></i>Перезвоните мне</button>
         </div>
@@ -562,7 +554,7 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
 </main>
 
 <footer class="foot">
-  <div class="wrap"><span>© Discount Керамогранит – керамогранит со склада</span><a class="maker" href="https://irinamaster.com/#str8" aria-label="Студия «Мастер» – другие работы"><img src="https://static.tildacdn.net/tila3335-3866-4439-b333-613631363064/logo-krug-zoloto.png" alt="" width="34" height="34" loading="lazy"><span>Сайт сделан студией <b>«Мастер»</b></span></a></div>
+  <div class="wrap"><span>© Discount Керамогранит – керамогранит со склада</span><a href="https://irinamaster.com/" style="color:inherit;text-decoration:none">← Вернуться на главную</a><a class="maker" href="https://irinamaster.com/#str8" aria-label="Студия «Мастер» – другие работы"><img src="https://static.tildacdn.net/tila3335-3866-4439-b333-613631363064/logo-krug-zoloto.png" alt="" width="34" height="34" loading="lazy"><span>Сайт сделан студией <b>«Мастер»</b></span></a></div>
 </footer>
 
 <div class="sticky-cta" id="sticky"><button class="btn" type="button" data-form="price">Получить цены</button></div>
@@ -581,82 +573,20 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     </form>
     <div class="done">
       <h3>Заявка принята</h3>
-      <p>Это пример сайта студии «Мастер»: заявка не отправлена. В рабочей версии она придёт на почту с пометкой формы «<span id="doneTopic"></span>» и городом «<span data-city="nom">Москва</span>».</p>
+      <p>Это пример сайта студии «Мастер»: заявка не отправлена. В рабочей версии она придёт на почту с пометкой формы «<span id="doneTopic"></span>».</p>
       <button class="btn btn--ghost" type="button" data-close>Хорошо</button>
     </div>
   </div>
 </dialog>
 
-<dialog id="cityDlg" aria-labelledby="cityTitle">
-  <div class="dlg">
-    <button class="x" type="button" data-close aria-label="Закрыть">×</button>
-    <h3 id="cityTitle">Ваш город</h3>
-    <input class="field" id="citySearch" placeholder="Найти или вписать свой город" autocomplete="off">
-    <div class="citylist" id="cityList"></div>
-  </div>
-</dialog>
-
 <script>
 (() => {
-  /* ---------- города: именительный, предложный («в …»), винительный («в …») ---------- */
-  const CITIES = [
-    ["Москва","Москве","Москву"],["Санкт-Петербург","Санкт-Петербурге","Санкт-Петербург"],["Казань","Казани","Казань"],
-    ["Новосибирск","Новосибирске","Новосибирск"],["Екатеринбург","Екатеринбурге","Екатеринбург"],["Нижний Новгород","Нижнем Новгороде","Нижний Новгород"],
-    ["Самара","Самаре","Самару"],["Ростов-на-Дону","Ростове-на-Дону","Ростов-на-Дону"],["Краснодар","Краснодаре","Краснодар"],
-    ["Уфа","Уфе","Уфу"],["Воронеж","Воронеже","Воронеж"],["Пермь","Перми","Пермь"],["Волгоград","Волгограде","Волгоград"],
-    ["Челябинск","Челябинске","Челябинск"],["Омск","Омске","Омск"],["Красноярск","Красноярске","Красноярск"],
-    ["Тюмень","Тюмени","Тюмень"],["Сочи","Сочи","Сочи"],["Калининград","Калининграде","Калининград"],["Владивосток","Владивостоке","Владивосток"],
-    ["Иркутск","Иркутске","Иркутск"],["Ярославль","Ярославле","Ярославль"],["Саратов","Саратове","Саратов"],["Тула","Туле","Тулу"]
-  ];
-  // Город определяем по часовому поясу браузера.
-  const TZ = {"Europe/Moscow":"Москва","Europe/Samara":"Самара","Asia/Yekaterinburg":"Екатеринбург","Asia/Omsk":"Омск","Asia/Novosibirsk":"Новосибирск",
-    "Asia/Krasnoyarsk":"Красноярск","Asia/Irkutsk":"Иркутск","Asia/Vladivostok":"Владивосток","Europe/Kaliningrad":"Калининград",
-    "Europe/Volgograd":"Волгоград","Europe/Saratov":"Саратов","Europe/Ulyanovsk":"Самара"};
-  // свой город: простые правила склонения
-  const decline = (n) => {
-    n = n.trim().replace(/\s+/g," "); if (!n) return null;
-    n = n.charAt(0).toUpperCase() + n.slice(1);
-    const known = CITIES.find(c => c[0].toLowerCase() === n.toLowerCase()); if (known) return known;
-    if (/[ая]$/.test(n)) return [n, n.slice(0,-1)+"е", n.slice(0,-1)+(n.endsWith("а")?"у":"ю")];
-    if (/ь$/.test(n)) return [n, n.slice(0,-1)+"и", n];
-    if (/[йоеиуыэю]$/.test(n)) return [n, n, n];
-    return [n, n+"е", n];
-  };
+  /* ---------- города доставки ---------- */
+  const CITIES = ["Москва","Санкт-Петербург","Казань","Новосибирск","Екатеринбург","Нижний Новгород","Самара","Ростов-на-Дону","Краснодар","Уфа","Воронеж","Пермь","Волгоград","Челябинск","Омск","Красноярск","Тюмень","Сочи","Калининград","Владивосток","Иркутск","Ярославль","Саратов","Тула"];
   const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
-  let city, auto = false;
-  try { const s = JSON.parse(localStorage.getItem("dk-city")); if (Array.isArray(s) && s.length === 3) city = s; } catch {}
-  if (!city) { auto = true; let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {} city = CITIES.find(c => c[0] === (TZ[tz] || "Москва")); }
-
-  const applyCity = () => {
-    $$('[data-city="nom"]').forEach(e => e.textContent = city[0]);
-    $$('[data-city="prep"]').forEach(e => e.textContent = city[1]);
-    $$('[data-city="acc"]').forEach(e => e.textContent = city[2]);
-    document.title = `Discount Керамогранит в ${city[1]} – 60×120, 60×60, 20×60 со склада`;
-    $("[data-city-auto]").style.visibility = auto ? "visible" : "hidden";
-    $$("#cities button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === city[0]));
-  };
-  const setCity = (c) => { city = c; auto = false; try { localStorage.setItem("dk-city", JSON.stringify(c)); } catch {} applyCity(); };
 
   // список городов доставки (он же SEO-блок)
-  $("#cities").innerHTML = CITIES.map(c => `<li><button type="button" data-c="${c[0]}" aria-pressed="false">${c[0]}</button></li>`).join("");
-  $("#cities").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setCity(CITIES.find(c => c[0] === b.dataset.c)); });
-
-  // окно выбора города
-  const cityDlg = $("#cityDlg"), list = $("#cityList"), search = $("#citySearch");
-  const renderList = (q="") => {
-    const f = CITIES.filter(c => c[0].toLowerCase().includes(q.toLowerCase()));
-    let html = f.map(c => `<button type="button" data-c="${c[0]}" ${c[0]===city[0]?'aria-current="true"':''}>${c[0]}</button>`).join("");
-    if (q.trim() && !f.some(c => c[0].toLowerCase() === q.trim().toLowerCase())) html += `<button type="button" data-own="1">Мой город: ${q.trim().replace(/[<>&"]/g,"")}</button>`;
-    list.innerHTML = html;
-  };
-  $$("[data-city-open]").forEach(b => b.addEventListener("click", () => { search.value = ""; renderList(); cityDlg.showModal(); }));
-  search.addEventListener("input", () => renderList(search.value));
-  search.addEventListener("keydown", e => { if (e.key === "Enter") { const b = list.querySelector("button"); if (b) b.click(); } });
-  list.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const c = b.dataset.own ? decline(search.value) : CITIES.find(x => x[0] === b.dataset.c);
-    if (c) { setCity(c); cityDlg.close(); }
-  });
+  $("#cities").innerHTML = CITIES.map(c => `<li><span>${c}</span></li>`).join("");
 
   /* ---------- примерка формата ---------- */
   const F = {
@@ -797,9 +727,7 @@ dialog::backdrop{background:rgb(14 58 85 / .55)}
     $("#friDate").textContent = `Ближайшая – ${d.getDate()} ${M[d.getMonth()]}`; }
   // «Топ ноября» – название текущего месяца
   const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-  $("#topKicker").textContent = "Топ " + MONTHS[new Date().getMonth()];
-
-  applyCity(); setFormat("60×120");
+  $("#topKicker").textContent = "Топ " + MONTHS[new Date().getMonth()]; setFormat("60×120");
 })();
 </script>
 <style>
